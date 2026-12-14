@@ -1,0 +1,30 @@
+name: Check
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      HUSKY: "0"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "26.14.0"
+      - uses: pnpm/action-setup@v6
+        with:
+          version: "12.25.1"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm mutation
+        if: github.event_name == 'workflow_dispatch'

@@ -1,0 +1,10 @@
+packages:
+  - apps/*
+  - packages/*
+  - tools/*
+saveExact: true
+engineStrict: true
+catalog:
+  effect: 4.2.1
+  "@effect/vitest": 4.2.1
+  "@effect/platform-node": 4.2.1

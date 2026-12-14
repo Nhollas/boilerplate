@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "ignorePatterns": [
+    "node_modules/**",
+    "pnpm-lock.yaml",
+    "coverage/**",
+    "dist/**",
+    "reports/**",
+    ".stryker-tmp/**"
+  ],
+  "proseWrap": "never",
+  "sortImports": {}
+}

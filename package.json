@@ -1,0 +1,58 @@
+{
+  "name": "workspace",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare": "husky",
+    "lint": "effect-tsgo oxlint --deny-warnings --report-unused-disable-directives-severity=error",
+    "lint:fix": "pnpm lint --fix",
+    "format": "oxfmt --write .",
+    "format:check": "oxfmt --check .",
+    "typecheck": "effect-tsgo tsc --noEmit",
+    "test": "vitest run",
+    "check": "pnpm format:check && pnpm lint && pnpm knip && pnpm typecheck && pnpm test",
+    "knip": "knip --include-entry-exports --treat-config-hints-as-errors",
+    "check:staged": "lint-staged",
+    "start": "pnpm --filter @app/cli start",
+    "mutation": "stryker run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "@commitlint/config-pnpm-scopes": "21.3.0",
+    "@effect/tsgo": "0.78.0",
+    "@stryker-mutator/core": "10.1.1",
+    "@stryker-mutator/vitest-runner": "10.1.1",
+    "@tsconfig/node26": "26.0.2",
+    "@tsconfig/strictest": "2.0.9",
+    "@types/node": "26.6.11",
+    "husky": "9.1.7",
+    "knip": "6.49.0",
+    "lint-staged": "17.6.3",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.97.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  },
+  "lint-staged": {
+    "*.ts": [
+      "oxfmt --write",
+      "pnpm lint"
+    ],
+    "!(*.ts)": "oxfmt --write --no-error-on-unmatched-pattern"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.25.1",
+      "onFail": "download"
+    },
+    "runtime": {
+      "name": "node",
+      "version": "26.14.0",
+      "onFail": "download"
+    }
+  }
+}

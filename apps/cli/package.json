@@ -1,0 +1,13 @@
+{
+  "name": "@app/cli",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/main.ts"
+  },
+  "dependencies": {
+    "@effect/platform-node": "catalog:",
+    "@lib/greeting": "workspace:*",
+    "effect": "catalog:"
+  }
+}

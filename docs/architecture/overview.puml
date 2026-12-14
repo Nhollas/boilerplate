@@ -1,0 +1,17 @@
+@startuml
+!theme plain
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+actor Caller
+participant "apps/cli" as CLI #E0EEFF
+participant "packages/greeting" as Greeting #DAF5E8
+Caller -> CLI : pnpm start Ada
+CLI -> Greeting : greet(input)
+alt trimmed name is present
+  Greeting --> CLI : "Hello, Ada!"
+else blank input
+  Greeting --> CLI : EmptyName
+  CLI -> CLI : choose "Hello, world!"
+end
+CLI --> Caller : write one line to stdout
+@enduml

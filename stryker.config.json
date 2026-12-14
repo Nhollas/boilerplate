@@ -1,0 +1,9 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "testRunner": "vitest",
+  "tsconfigFile": "stryker-skips-tsconfig-rewrite.json",
+  "coverageAnalysis": "perTest",
+  "mutate": ["{apps,packages,tools}/*/src/**/*.ts", "!**/*.test.ts", "!**/main.ts"],
+  "reporters": ["clear-text", "html", "json"],
+  "plugins": ["@stryker-mutator/vitest-runner"]
+}
