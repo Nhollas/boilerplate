@@ -8,9 +8,15 @@
 | Pull request or push to main | Frozen install and `pnpm check` | Knip and the compiler need the entire workspace to catch changes across package boundaries. |
 | Manual Check workflow or `pnpm mutation` | Stryker with Vitest | Mutation cost grows with the number of changes Stryker can make to the source. Review survivors before setting a project-specific threshold. |
 
+GitHub Actions pins each action to a commit. New pushes to a pull request cancel its older checks. Manual runs and pushes to main run independently.
+
+## Dependency updates
+
+Give the [Renovate GitHub App](https://github.com/apps/renovate) access to each new repository. Renovate proposes updates for review, including pinned actions. It groups the Effect runtime with its adapters, the compiler with its lint tooling, and Stryker with its runner. Check the compatibility table below before merging tooling updates.
+
 ## Workspace and runtime
 
-pnpm pins the runtime and package manager through `devEngines`. Keep the workflow versions in sync. Exact versions and the lockfile make upgrades reviewable. The catalog keeps Effect and its adapters aligned. Each consumer still declares its dependencies.
+pnpm pins the runtime and package manager through `devEngines`. CI reads both versions from package.json. Exact versions and the lockfile make upgrades reviewable. The catalog keeps Effect and its adapters aligned. Each consumer still declares its dependencies.
 
 Node runs erasable TypeScript directly. A single strict, no-emit project works while all packages share the same runtime and globals. Add separate tsconfigs when a browser, worker or published package needs different libraries, declarations or build output. A shared project alone cannot enforce package boundaries.
 

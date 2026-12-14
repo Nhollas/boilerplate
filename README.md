@@ -4,7 +4,7 @@ A pnpm workspace for TypeScript and Effect. One small CLI shows how to share cod
 
 ## Start a project
 
-Choose **Use this template** on GitHub, create a repository and clone it. With Node.js 26.14.0 and pnpm 12.25.1 installed, run the following from the root.
+Choose **Use this template** on GitHub, create a repository and clone it. With the Node.js and pnpm versions in [package.json](package.json) installed, run the following from the root.
 
 ```sh
 pnpm install --frozen-lockfile
